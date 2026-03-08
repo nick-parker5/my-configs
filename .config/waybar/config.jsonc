@@ -274,13 +274,10 @@
     "tooltip-format": "GameMode"
   },
   "custom/sunsetr": {
-    "format": "{icon}",
-    "exec": "/home/nick/scripts/waybar/start-sunsetr.py --set_time normal",
-    "format-icons": {
-      "day": "󰌵",
-      "night": ""
-    },
-    "return-type": "json",
-    "on-click": "/home/nick/scripts/waybar/start-sunsetr.py --switch"
-  },
+    "format": "{}",
+    "exec": "cat /tmp/sunsetr-choice 2>/dev/null || echo ' '",
+    "on-click": "~/scripts/waybar/sunsetr_dropdown.sh",
+    "interval": 1,
+    "signal": 1,
+  }
 }

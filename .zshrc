@@ -119,6 +119,7 @@ alias keepawake='systemd-inhibit --what=idle:sleep --why="Prevent idle while ter
 alias reload-waybar='pkill waybar; setsid waybar >/dev/null 2>&1 &'
 alias pipes='~/Documents/scripts/pipes.sh/pipes.sh'
 alias ycm_update='yadm commit -m "Update: $(date "+%Y-%m-%d %H:%M:%S")"'
+alias ltr='eza -l --header --icons --sort newest'
 
 eval "$(zoxide init zsh)"
 
