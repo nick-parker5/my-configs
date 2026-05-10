@@ -115,6 +115,7 @@ source $ZSH/oh-my-zsh.sh
 
 alias ls='eza -l --header --icons'
 alias vim='nvim'
+alias v='nvim'
 alias keepawake='systemd-inhibit --what=idle:sleep --why="Prevent idle while terminal is open" sleep infinity'
 alias reload-waybar='pkill waybar; setsid waybar >/dev/null 2>&1 &'
 alias pipes='~/Documents/scripts/pipes.sh/pipes.sh'
