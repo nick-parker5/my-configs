@@ -1,0 +1,21 @@
+#!/bin/bash
+# Toggle sunsetr's automatic nightlight schedule on/off.
+# "off" pins the display to the static "day" preset (6500K/100%, no warmth).
+# "on" returns to the default schedule (geo-based sunset/sunrise with gradual fade).
+
+set -euo pipefail
+
+if [[ ${1:-} == "--status" ]]; then
+  sunsetr preset active
+  exit 0
+fi
+
+active=$(sunsetr preset active 2>/dev/null)
+
+if [[ $active == "day" ]]; then
+  sunsetr preset default
+  notify-send -a "Nightlight" "Nightlight schedule resumed" "Back to automatic sunset/sunrise warmth."
+else
+  sunsetr preset day
+  notify-send -a "Nightlight" "Nightlight turned off" "Screen held at 6500K until you toggle it back on."
+fi
