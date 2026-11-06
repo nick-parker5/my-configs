@@ -27,3 +27,13 @@
 -- o.bind("SUPER + SHIFT + S", nil, "omarchy-capture-screenshot")
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, "omarchy-shell shell toggle omarchy.emojis")
+
+-- Reclaim SUPER+SHIFT+P from the default "Google Photos" binding for a
+-- region screenshot copied straight to the clipboard.
+hl.unbind("SUPER + SHIFT + P")
+o.bind("SUPER + SHIFT + P", "Screenshot to clipboard", "omarchy-capture-screenshot region copy")
+
+-- Toggle sunsetr's nightlight schedule on/off (pins to 6500K when off).
+-- Reclaimed from the default "Editor" (LazyVim/nvim) binding.
+hl.unbind("SUPER + SHIFT + N")
+o.bind("SUPER + SHIFT + N", "Toggle nightlight", "omarchy-toggle-sunsetr")
