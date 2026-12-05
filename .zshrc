@@ -113,14 +113,15 @@ source $ZSH/oh-my-zsh.sh
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-alias ls='eza -l --header --icons'
+alias ls='eza --header --icons=auto'
+alias ll='eza -l --header --icons=auto'
 alias vim='nvim'
 alias v='nvim'
 alias keepawake='systemd-inhibit --what=idle:sleep --why="Prevent idle while terminal is open" sleep infinity'
 alias reload-waybar='pkill waybar; setsid waybar >/dev/null 2>&1 &'
 alias pipes='~/Documents/scripts/pipes.sh/pipes.sh'
 alias ycm_update='yadm commit -m "Update: $(date "+%Y-%m-%d %H:%M:%S")"'
-alias ltr='eza -l --header --icons --sort newest'
+alias ltr='eza -l --header --icons=auto --sort newest'
 
 eval "$(zoxide init zsh)"
 
@@ -131,3 +132,12 @@ eval "$(direnv hook zsh)"
 
 # Created by `pipx` on 2026-02-07 15:39:41
 export PATH="$PATH:/home/nick/.local/bin"
+
+# yazi wrapper
+function y() {
+	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+	command rm -f -- "$tmp"
+}
